@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI — заметки с урока</title>
+<style>
+  :root{
+    --bg:#f5f2ec;
+    --card:#ffffff;
+    --ink:#2b2b2b;
+    --muted:#7a7a7a;
+    --line:#e6e1db;
+    --accent:#c0392b;
+    --accent-soft:#fdf0ee;
+    --blue:#2f6f9f;
+    --blue-soft:#eef4f9;
+    --green:#2e7d5b;
+    --green-soft:#edf6f1;
+    --yellow:#fff8e1;
+    --yellow-line:#f0e0a8;
+    --purple:#7a5aa8;
+    --purple-soft:#f3eefa;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:0 0 70px;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    line-height:1.65;
+    font-size:16px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+
+  /* ── шапка ── */
+  header{
+    background:linear-gradient(135deg,#2b2b2b 0%,#4a4a4a 55%,#5a5248 100%);
+    color:#fff;
+    padding:38px 0 30px;
+    margin-bottom:0;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    right:-40px;top:-40px;
+    width:200px;height:200px;
+    border-radius:50%;
+    background:rgba(255,255,255,.04);
+  }
+  header h1{
+    margin:0 0 8px;
+    font-size:27px;
+    font-weight:700;
+    letter-spacing:.3px;
+  }
+  header p{
+    margin:0;
+    color:#cfcfcf;
+    font-size:14px;
+  }
+
+  /* ── переключатели ── */
+  .toggles{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(245,242,236,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:12px 0;
+    margin-bottom:30px;
+  }
+  .toggles-inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+  }
+  .toggles-label{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    color:var(--muted);
+    margin-right:4px;
+  }
+  .tog{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#fff;
+    color:var(--ink);
+    font-size:14px;
+    cursor:pointer;
+    user-select:none;
+    transition:all .18s ease;
+    font-family:inherit;
+  }
+  .tog:hover{border-color:#c9c1b7;transform:translateY(-1px);}
+  .tog .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:#d4cec7;
+    transition:background .18s ease;
+  }
+  .tog[aria-pressed="true"]{
+    background:var(--accent-soft);
+    border-color:#e6b3ac;
+    color:var(--accent);
+    font-weight:600;
+  }
+  .tog[aria-pressed="true"] .dot{background:var(--accent);}
+  .tog:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* ── скрытие ── */
+  body.hide-pinyin .pinyin,
+  body.hide-pinyin .py{display:none !important;}
+  body.hide-trans .trans{display:none !important;}
+
+  /* ── секции ── */
+  section{margin-bottom:38px;}
+  h2{
+    font-size:20px;
+    margin:0 0 16px;
+    padding-bottom:9px;
+    border-bottom:2px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:11px;
+  }
+  h2 .num{
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    width:29px;height:29px;
+    border-radius:9px;
+    background:linear-gradient(135deg,#3a3a3a,#5a5248);
+    color:#fff;
+    font-size:14px;
+    flex-shrink:0;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+    margin-bottom:14px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+
+  /* ── диалог ── */
+  .line{
+    display:flex;
+    gap:13px;
+    padding:11px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .line:last-child{border-bottom:none;}
+  .who{
+    flex-shrink:0;
+    width:40px;height:40px;
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+    background:var(--blue-soft);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);
+  }
+  .line.teacher .who{background:var(--accent-soft);}
+  .bubble{flex:1;min-width:0;}
+  .zh{
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:.2px;
+  }
+  .zh b, .pinyin b, .trans b{font-weight:800;color:var(--accent);}
+  .pinyin{
+    font-size:13px;
+    color:var(--blue);
+    font-style:italic;
+    margin-top:2px;
+  }
+  .trans{
+    font-size:14px;
+    color:var(--muted);
+    margin-top:3px;
+  }
+
+  /* ── словарь ── */
+  .vocab{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+  .vocab .card{
+    display:flex;
+    gap:16px;
+    align-items:baseline;
+    padding:13px 18px;
+    margin:0;
+    border-left:4px solid var(--blue);
+  }
+  .vocab .zh{font-size:17px;}
+  .vocab .pinyin{font-size:13px;color:var(--blue);font-style:italic;}
+  .vocab .trans{font-size:14px;color:var(--muted);margin:0;}
+
+  /* ── правила ── */
+  .rule{
+    background:var(--yellow);
+    border:1px solid var(--yellow-line);
+    border-radius:12px;
+    padding:16px 20px;
+    margin-bottom:14px;
+  }
+  .rule .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:#8a6d1f;
+    background:#f3e6b8;
+    padding:3px 10px;
+    border-radius:7px;
+    margin-bottom:8px;
+  }
+  .rule p{margin:0;font-size:15px;}
+  .rule .ex{font-size:14px;color:#7a6a3a;margin-top:7px;}
+  .rule b{color:#8a5a1f;}
+
+  /* ── заметки-советы ── */
+  .tip{
+    display:flex;
+    gap:13px;
+    background:var(--purple-soft);
+    border-left:4px solid var(--purple);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:13px;
+    font-size:15px;
+  }
+  .tip .ico{flex-shrink:0;font-size:19px;line-height:1.4;}
+  .tip b{color:var(--purple);}
+
+  /* ── сводка исправлений ── */
+  .fix{
+    display:flex;
+    gap:13px;
+    align-items:baseline;
+    padding:12px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:15px;
+    flex-wrap:wrap;
+  }
+  .fix:last-child{border-bottom:none;}
+  .fix .wrong{
+    color:#b0463a;
+    text-decoration:line-through;
+    text-decoration-color:#e6b3ac;
+    flex-shrink:0;
+    font-weight:600;
+  }
+  .fix .arrow{color:var(--muted);flex-shrink:0;font-size:17px;}
+  .fix .right{
+    font-weight:800;
+    color:var(--green);
+    font-size:16px;
+  }
+  .fix .why{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    font-weight:400;
+    margin-top:3px;
+  }
+
+  /* ── адаптив ── */
+  @media (max-width:600px){
+    header h1{font-size:21px;}
+    .zh{font-size:16px;}
+    .vocab .zh{font-size:16px;}
+    .toggles-inner{gap:7px;}
+    .tog{padding:7px 13px;font-size:13px;}
+    .toggles-label{display:none;}
+    .who{width:34px;height:34px;font-size:15px;}
+  }
+</style>
+</head>
+<body class="">
+
+<header>
+  <div class="wrap">
+    <h1>AI — заметки с урока</h1>
+    <p>Диалог, словарь, правила и сводка исправлений</p>
+  </div>
+</header>
+
+<nav class="toggles">
+  <div class="wrap toggles-inner">
+    <span class="toggles-label">Показ:</span>
+    <button class="tog" id="tog-pinyin" aria-pressed="true">
+      <span class="dot"></span> Пиньинь
+    </button>
+    <button class="tog" id="tog-trans" aria-pressed="true">
+      <span class="dot"></span> Перевод
+    </button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ══════════ 1. ДИАЛОГ ══════════ -->
+  <section>
+    <h2><span class="num">1</span> Диалог</h2>
+
+    <div class="card">
+      <div class="line teacher">
+        <div class="who">🤍</div>
+        <div class="bubble">
+          <div class="zh">我很好，你怎么样？</div>
+          <div class="pinyin">wǒ hěn hǎo, nǐ zěnmeyàng?</div>
+          <div class="trans">Я в порядке, а ты как?</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🇷🇺</div>
+        <div class="bubble">
+          <div class="zh">我也还不错，谢谢。</div>
+          <div class="pinyin">wǒ yě hái bùcuò, xièxie.</div>
+          <div class="trans">Я тоже неплохо, спасибо.</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🤍</div>
+        <div class="bubble">
+          <div class="zh">我也是。</div>
+          <div class="pinyin">wǒ yě shì.</div>
+          <div class="trans">Я тоже.</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🗣️</div>
+        <div class="bubble">
+          <div class="zh">他说话很简单，会配合你。</div>
+          <div class="pinyin">tā shuōhuà hěn jiǎndān, huì pèihé nǐ.</div>
+          <div class="trans">Он говорит очень просто, подстраивается под тебя.</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">📍</div>
+        <div class="bubble">
+          <div class="zh">你去过莫斯科哪些地方？</div>
+          <div class="pinyin">nǐ qù guò Mòsīkē nǎxiē dìfang?</div>
+          <div class="trans">Какие места в Москве ты посещала?</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🇨🇳</div>
+        <div class="bubble">
+          <div class="zh">你喜欢中国吗？</div>
+          <div class="pinyin">nǐ xǐhuan Zhōngguó ma?</div>
+          <div class="trans">Тебе нравится Китай?</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🌍</div>
+        <div class="bubble">
+          <div class="zh">你去过哪些国家？</div>
+          <div class="pinyin">nǐ qù guò nǎxiē guójiā?</div>
+          <div class="trans">Какие страны ты посещала?</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🏙️</div>
+        <div class="bubble">
+          <div class="zh">你去过俄罗斯哪些城市？</div>
+          <div class="pinyin">nǐ qù guò Éluósī nǎxiē chéngshì?</div>
+          <div class="trans">Какие города России ты посещала?</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">❓</div>
+        <div class="bubble">
+          <div class="zh">圣彼得堡在俄罗斯北方吗？</div>
+          <div class="pinyin">Shèng Bǐdébǎo zài Éluósī běifāng ma?</div>
+          <div class="trans">Санкт-Петербург на севере России?</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">✨</div>
+        <div class="bubble">
+          <div class="zh">哦，它们的中文名字很特别。</div>
+          <div class="pinyin">ò, tāmen de zhōngwén míngzi hěn tèbié.</div>
+          <div class="trans">О, их китайские названия очень необычные.</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🏢</div>
+        <div class="bubble">
+          <div class="zh">你们的公司</div>
+          <div class="pinyin">nǐmen de gōngsī</div>
+          <div class="trans">ваша компания</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">😌</div>
+        <div class="bubble">
+          <div class="zh">仁杰，放松一点。</div>
+          <div class="pinyin">Rénjié, fàngsōng yīdiǎn.</div>
+          <div class="trans">Жэньцзе, расслабься.</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">⏱️</div>
+        <div class="bubble">
+          <div class="zh">你学中文一个月了。</div>
+          <div class="pinyin">nǐ xué Zhōngwén yī gè yuè le.</div>
+          <div class="trans">Ты учишь китайский уже месяц.</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">✅</div>
+        <div class="bubble">
+          <div class="zh">嗯嗯，懂了。</div>
+          <div class="pinyin">ǹg ǹg, dǒng le.</div>
+          <div class="trans">Ага, поняла.</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🍲</div>
+        <div class="bubble">
+          <div class="zh">什么菜？</div>
+          <div class="pinyin">shénme cài?</div>
+          <div class="trans">Какие блюда?</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🤨</div>
+        <div class="bubble">
+          <div class="zh">真的吗？</div>
+          <div class="pinyin">zhēn de ma?</div>
+          <div class="trans">Правда?</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🗣️</div>
+        <div class="bubble">
+          <div class="zh">你学了几门语言？</div>
+          <div class="pinyin">nǐ xué le jǐ mén yǔyán?</div>
+          <div class="trans">Сколько языков ты изучаешь?</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🗨️</div>
+        <div class="bubble">
+          <div class="zh">你会说几门语言？</div>
+          <div class="pinyin">nǐ huì shuō jǐ mén yǔyán?</div>
+          <div class="trans">На скольких языках ты говоришь?</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🇷🇺</div>
+        <div class="bubble">
+          <div class="zh">你觉得俄语难吗？</div>
+          <div class="pinyin">nǐ juéde Éyǔ nán ma?</div>
+          <div class="trans">Тебе кажется, русский трудный?</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">😮‍💨</div>
+        <div class="bubble">
+          <div class="zh">难。</div>
+          <div class="pinyin">nán.</div>
+          <div class="trans">Трудный.</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🤝</div>
+        <div class="bubble">
+          <div class="zh">我对中文也有同感。</div>
+          <div class="pinyin">wǒ duì Zhōngwén yě yǒu tónggǎn.</div>
+          <div class="trans">Я то же самое думаю про китайский.</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">❌</div>
+        <div class="bubble">
+          <div class="zh">不是不是。</div>
+          <div class="pinyin">bù shì bù shì.</div>
+          <div class="trans">Нет, нет.</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">💬</div>
+        <div class="bubble">
+          <div class="zh">我的意思是……</div>
+          <div class="pinyin">wǒ de yìsi shì…</div>
+          <div class="trans">Я имею в виду…</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">😲</div>
+        <div class="bubble">
+          <div class="zh">哇，这么多！</div>
+          <div class="pinyin">wā, zhème duō!</div>
+          <div class="trans">Вау, так много!</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">👏</div>
+        <div class="bubble">
+          <div class="zh">真厉害！</div>
+          <div class="pinyin">zhēn lìhai!</div>
+          <div class="trans">Здорово! Молодец!</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🏠</div>
+        <div class="bubble">
+          <div class="zh">我以前住在那里。</div>
+          <div class="pinyin">wǒ yǐqián zhù zài nàlǐ.</div>
+          <div class="trans">Раньше я там жила.</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🎂</div>
+        <div class="bubble">
+          <div class="zh">我出生在罗斯托夫。</div>
+          <div class="pinyin">wǒ chūshēng zài Luósītuōfū.</div>
+          <div class="trans">Я родилась в Ростове.</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🤷</div>
+        <div class="bubble">
+          <div class="zh">我不知道。我对中国的城市不太了解，不过明年一定去！</div>
+          <div class="pinyin">wǒ bù zhīdào. wǒ duì Zhōngguó de chéngshì bù tài liǎojiě, bùguò míngnián yīdìng qù!</div>
+          <div class="trans">Не знаю. Я мало знаю про китайские города, но обязательно поеду в следующем году!</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">⏳</div>
+        <div class="bubble">
+          <div class="zh">你学俄语学了几年？</div>
+          <div class="pinyin">nǐ xué Éyǔ xué le jǐ nián?</div>
+          <div class="trans">Сколько лет ты учишь русский?</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🙂</div>
+        <div class="bubble">
+          <div class="zh">啊，明白了。</div>
+          <div class="pinyin">ā, míngbai le.</div>
+          <div class="trans">А, ясно.</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🔍</div>
+        <div class="bubble">
+          <div class="zh">稍等，我们查一下？</div>
+          <div class="pinyin">shāo děng, wǒmen chá yīxià?</div>
+          <div class="trans">Подожди, давайте проверим?</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">⚡</div>
+        <div class="bubble">
+          <div class="zh">快一点呀！</div>
+          <div class="pinyin">kuài yīdiǎn ya!</div>
+          <div class="trans">Быстрее!</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">🍽️</div>
+        <div class="bubble">
+          <div class="zh">你喜欢俄罗斯菜吗？</div>
+          <div class="pinyin">nǐ xǐhuan Éluósī cài ma?</div>
+          <div class="trans">Тебе нравится русская кухня?</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">❓</div>
+        <div class="bubble">
+          <div class="zh">哪些菜？</div>
+          <div class="pinyin">nǎxiē cài?</div>
+          <div class="trans">Какие блюда?</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🥣</div>
+        <div class="bubble">
+          <div class="zh">红菜汤</div>
+          <div class="pinyin">hóngcài tāng</div>
+          <div class="trans">борщ</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🥗</div>
+        <div class="bubble">
+          <div class="zh">鸡蛋沙拉</div>
+          <div class="pinyin">jīdàn shālā</div>
+          <div class="trans">яичный салат</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🤔</div>
+        <div class="bubble">
+          <div class="zh">要不……</div>
+          <div class="pinyin">yàobù…</div>
+          <div class="trans">Может быть…</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">👍</div>
+        <div class="bubble">
+          <div class="zh">好嘞！</div>
+          <div class="pinyin">hǎo lei!</div>
+          <div class="trans">Ладно! Хорошо!</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">👋</div>
+        <div class="bubble">
+          <div class="zh">那我们就到这儿吧。</div>
+          <div class="pinyin">nà wǒmen jiù dào zhèr ba.</div>
+          <div class="trans">Тогда на этом закончим.</div>
+        </div>
+      </div>
+      <div class="line">
+        <div class="who">🙏</div>
+        <div class="bubble">
+          <div class="zh">不敢当。</div>
+          <div class="pinyin">bù gǎndāng.</div>
+          <div class="trans">Не стоит (ответ на похвалу).</div>
+        </div>
+      </div>
+      <div class="line teacher">
+        <div class="who">📒</div>
+        <div class="bubble">
+          <div class="zh">见面的时候我们带上本子。</div>
+          <div class="pinyin">jiànmiàn de shíhou wǒmen dài shàng běnzi.</div>
+          <div class="trans">На встречах мы берём с собой тетрадки.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. СЛОВАРЬ ══════════ -->
+  <section>
+    <h2><span class="num">2</span> Словарь</h2>
+    <div class="vocab">
+      <div class="card">
+        <div>
+          <div class="zh">还有</div>
+          <div class="pinyin">hái yǒu</div>
+        </div>
+        <div class="trans">и / ещё</div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="zh">红场</div>
+          <div class="pinyin">Hóngchǎng</div>
+        </div>
+        <div class="trans">Красная площадь</div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="zh">圣彼得堡</div>
+          <div class="pinyin">Shèng Bǐdébǎo</div>
+        </div>
+        <div class="trans">Санкт-Петербург</div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="zh">英语</div>
+          <div class="pinyin">Yīngyǔ</div>
+        </div>
+        <div class="trans">английский язык</div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="zh">思维跳跃</div>
+          <div class="pinyin">sīwéi tiàoyuè</div>
+        </div>
+        <div class="trans">перескакивать с темы на тему, скачки мыслей</div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="zh">红菜汤</div>
+          <div class="pinyin">hóngcài tāng</div>
+        </div>
+        <div class="trans">борщ</div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="zh">鸡蛋沙拉</div>
+          <div class="pinyin">jīdàn shālā</div>
+        </div>
+        <div class="trans">яичный салат</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. ПРАВИЛА ══════════ -->
+  <section>
+    <h2><span class="num">3</span> Правила в тетрадь</h2>
+
+    <div class="rule">
+      <span class="tag">Иероглиф 室 shì</span>
+      <p>Если в слове есть иероглиф <b>室 shì</b> — это помещение, кабинет, комната.</p>
+      <div class="ex">
+        教室 jiàoshì — учебный класс · 办公室 bàngōngshì — офис, рабочий кабинет
+      </div>
+    </div>
+
+    <div class="rule">
+      <span class="tag">Вопрос через 哪些</span>
+      <p>Вопрос через <b>哪些</b> — интонацию поднимать не нужно, это уже вопрос по грамматике.</p>
+      <div class="ex">
+        你去过莫斯科哪些地方？ — не обязательно вопросительную интонацию на каждое слово.
+      </div>
+    </div>
+
+    <div class="rule">
+      <span class="tag">Грамматика вопроса</span>
+      <p>Послушайте, как он задаёт вопрос: <b>你喜欢中国吗？</b> Он же не использует вопросительную интонацию — грамматически показать вопрос <b>就行</b>, весь вопрос можно перенести на вопросительную единицу.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. СОВЕТЫ ══════════ -->
+  <section>
+    <h2><span class="num">4</span> Советы и заметки</h2>
+
+    <div class="tip">
+      <span class="ico">🎬</span>
+      <div>Посмотрите на YouTube канал <b>Charisma on Command</b>.</div>
+    </div>
+    <div class="tip">
+      <span class="ico">🧠</span>
+      <div>У вас должно быть СДВГ, чтобы хорошо шёл разговор. <b>Я понял — 嗯嗯，懂了.</b></div>
+    </div>
+    <div class="tip">
+      <span class="ico">😌</span>
+      <div><b>仁杰，放松一下</b> — если так легче, говорите, что <b>你学中文一个月了</b>.</div>
+    </div>
+    <div class="tip">
+      <span class="ico">🙋</span>
+      <div>Не стесняйтесь спрашивать того, что не знаете — у вас же на видео записывается, какие-то слова в момент просите его наговорить в ИИ.</div>
+    </div>
+    <div class="tip">
+      <span class="ico">🔍</span>
+      <div>А где <b>稍等，我们查一下？</b> — имя коллеги. <b>快一点呀！</b></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. СВОДКА ИСПРАВЛЕНИЙ ══════════ -->
+  <section>
+    <h2><span class="num">5</span> Сводка исправлений</h2>
+    <div class="card">
+
+      <div class="fix">
+        <span class="wrong">奇特</span>
+        <span class="arrow">→</span>
+        <span><span class="right">特别</span>
+          <span class="why">奇特 = странно (иногда негатив), 特别 = необычный, нейтрально</span>
+        </span>
+      </div>
+
+      <div class="fix">
+        <span class="wrong">那么多</span>
+        <span class="arrow">→</span>
+        <span><span class="right">这么多</span>
+          <span class="why">при удивлении «вау, так много» лучше 这么多</span>
+        </span>
+      </div>
+
+      <div class="fix">
+        <span class="wrong">之前住在那里</span>
+        <span class="arrow">→</span>
+        <span><span class="right">以前住在那里</span>
+          <span class="why">про прошлое жильё 以前 естественнее</span>
+        </span>
+      </div>
+
+      <div class="fix">
+        <span class="wrong">但</span>
+        <span class="arrow">→</span>
+        <span><span class="right">不过</span>
+          <span class="why">不过 мягче для разговорной речи</span>
+        </span>
+      </div>
+
+      <div class="fix">
+        <span class="wrong">到这里</span>
+        <span class="arrow">→</span>
+        <span><span class="right">到这儿吧</span>
+          <span class="why">разговорная форма с 吧 для конца беседы</span>
+        </span>
+      </div>
+
+      <div class="fix">
+        <span class="wrong">带着本子</span>
+        <span class="arrow">→</span>
+        <span><span class="right">带上本子</span>
+          <span class="why">带上 = взять с собой</span>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (function(){
+    var body = document.body;
+    var pinyinBtn = document.getElementById('tog-pinyin');
+    var transBtn  = document.getElementById('tog-trans');
+
+    function sync(btn, cls){
+      var hidden = body.classList.contains(cls);
+      btn.setAttribute('aria-pressed', hidden ? 'false' : 'true');
+    }
+
+    pinyinBtn.addEventListener('click', function(){
+      body.classList.toggle('hide-pinyin');
+      sync(pinyinBtn, 'hide-pinyin');
+    });
+
+    transBtn.addEventListener('click', function(){
+      body.classList.toggle('hide-trans');
+      sync(transBtn, 'hide-trans');
+    });
+
+    sync(pinyinBtn, 'hide-pinyin');
+    sync(transBtn, 'hide-trans');
+  })();
+</script>
+
+</body>
+</html>
