@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДЗ на пятницу — Полюс</title>
+<style>
+  :root{
+    --bg:#f4f1eb;
+    --card:#ffffff;
+    --ink:#2b2b2b;
+    --muted:#7a7a7a;
+    --line:#e6e1db;
+    --accent:#c0392b;
+    --accent-soft:#fdf0ee;
+    --blue:#2f6f9f;
+    --blue-soft:#eef4f9;
+    --green:#2e7d5b;
+    --green-soft:#edf6f1;
+    --yellow:#fff8e1;
+    --yellow-line:#f0e0a8;
+    --purple:#7a5aa8;
+    --purple-soft:#f3eefa;
+    --orange:#d97a2b;
+    --orange-soft:#fdf3ea;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:0 0 80px;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    line-height:1.7;
+    font-size:16px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+
+  /* ── шапка ── */
+  header{
+    background:linear-gradient(135deg,#2b2b2b 0%,#4a4a4a 55%,#5a5248 100%);
+    color:#fff;
+    padding:40px 0 34px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    right:-50px;top:-50px;
+    width:220px;height:220px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    left:-30px;bottom:-60px;
+    width:160px;height:160px;
+    border-radius:50%;
+    background:rgba(255,255,255,.03);
+  }
+  header h1{
+    margin:0 0 8px;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:.3px;
+    position:relative;
+    z-index:1;
+  }
+  header p{
+    margin:0;
+    color:#d0d0d0;
+    font-size:15px;
+    position:relative;
+    z-index:1;
+  }
+  header .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    padding:4px 12px;
+    border-radius:999px;
+    margin-bottom:12px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ── секции ── */
+  section{margin-bottom:40px;}
+  h2{
+    font-size:20px;
+    margin:0 0 18px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  h2 .num{
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    width:30px;height:30px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#3a3a3a,#5a5248);
+    color:#fff;
+    font-size:14px;
+    flex-shrink:0;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+
+  /* ── задания ── */
+  .task{
+    display:flex;
+    gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+    border-left:4px solid var(--accent);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .task:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(0,0,0,.07);
+  }
+  .task .tnum{
+    flex-shrink:0;
+    width:38px;height:38px;
+    border-radius:12px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-weight:800;
+    font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .task .tbody{flex:1;min-width:0;}
+  .task .tbody a{
+    color:var(--blue);
+    text-decoration:none;
+    border-bottom:1px dashed var(--blue);
+    word-break:break-all;
+  }
+  .task .tbody a:hover{border-bottom-style:solid;}
+  .task .tbody b{color:var(--accent);}
+  .task .tbody .sub{
+    font-size:14px;
+    color:var(--muted);
+    margin-top:6px;
+    background:var(--yellow);
+    border-radius:8px;
+    padding:10px 14px;
+    border:1px solid var(--yellow-line);
+  }
+
+  /* ── письменная часть ── */
+  .prompt-box{
+    background:var(--blue-soft);
+    border:1px solid #cfe0ee;
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:20px;
+    font-size:15px;
+  }
+  .prompt-box b{color:var(--blue);}
+  .prompt-box .lbl{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:var(--blue);
+    background:#dbe9f4;
+    padding:2px 9px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+
+  /* ── список фраз ── */
+  .phr-list{
+    display:grid;
+    gap:10px;
+  }
+  .phr{
+    display:flex;
+    gap:14px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 18px;
+    border-left:4px solid var(--green);
+    transition:transform .15s ease;
+  }
+  .phr:hover{transform:translateX(3px);}
+  .phr .emoji{
+    flex-shrink:0;
+    font-size:20px;
+    line-height:1.5;
+    width:26px;
+    text-align:center;
+  }
+  .phr .pbody{flex:1;min-width:0;}
+  .phr .zh{
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:.2px;
+  }
+  .phr .zh b{color:var(--accent);font-weight:800;}
+  .phr .pinyin{
+    font-size:13px;
+    color:var(--blue);
+    font-style:italic;
+    margin-top:1px;
+  }
+  .phr .pinyin b{color:var(--accent);font-weight:800;font-style:normal;}
+  .phr .trans{
+    font-size:14px;
+    color:var(--muted);
+    margin-top:2px;
+  }
+  .phr .note{
+    font-size:13px;
+    color:var(--orange);
+    margin-top:4px;
+    background:var(--orange-soft);
+    border-radius:6px;
+    padding:4px 10px;
+    display:inline-block;
+  }
+  .phr .note b{color:var(--orange);}
+
+  /* ── итоговые 12 ── */
+  .final{
+    counter-reset:fc;
+    display:grid;
+    gap:8px;
+  }
+  .final .fitem{
+    counter-increment:fc;
+    display:flex;
+    gap:14px;
+    align-items:baseline;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:13px 18px;
+    border-left:4px solid var(--purple);
+    transition:transform .15s ease;
+  }
+  .final .fitem:hover{transform:translateX(3px);}
+  .final .fitem::before{
+    content:counter(fc);
+    flex-shrink:0;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--purple-soft);
+    color:var(--purple);
+    font-weight:800;
+    font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .final .fzh{
+    font-size:17px;
+    font-weight:700;
+  }
+  .final .fzh b{color:var(--accent);font-weight:800;}
+  .final .fpinyin{
+    font-size:13px;
+    color:var(--blue);
+    font-style:italic;
+  }
+  .final .fpinyin b{color:var(--accent);font-weight:800;font-style:normal;}
+  .final .farrow{
+    color:var(--muted);
+    font-size:16px;
+  }
+  .final .ftrans{
+    font-size:15px;
+    color:var(--ink);
+    font-weight:500;
+  }
+
+  /* ── адаптив ── */
+  @media (max-width:600px){
+    header h1{font-size:22px;}
+    .zh{font-size:16px;}
+    .phr .zh{font-size:16px;}
+    .final .fzh{font-size:15px;}
+    .task{gap:12px;padding:16px 16px;}
+    .task .tnum{width:32px;height:32px;font-size:16px;}
+    .phr{padding:12px 14px;gap:10px;}
+    .final .fitem{padding:11px 14px;gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">Домашнее задание · пятница</span>
+    <h1>Полюс — ДЗ на пятницу</h1>
+    <p>Три задания + письменная часть: 12 слов/фраз из трёх источников</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ══════════ 1. ЗАДАНИЯ ══════════ -->
+  <section>
+    <h2><span class="num">1</span> Задания</h2>
+
+    <div class="task">
+      <div class="tnum">1</div>
+      <div class="tbody">
+        <div>Откройте <a href="https://aminasen990-ops.github.io/zuoye/zam.html" target="_blank" rel="noopener">aminasen990-ops.github.io/zuoye/zam.html</a> и <b>пришлите мне записи экрана</b>, как вы медленно прокручиваете её содержание до конца.</div>
+        <div class="sub">Нет лимита длительности — можно записывать сколько нужно.</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="tnum">2</div>
+      <div class="tbody">
+        <div>Пришлите мне <b>скриншот</b>, как вы смотрите на половине какое-то видео с канала <b>Charisma on Command</b>.</div>
+        <div class="sub">Достаточно одного кадра — главное, чтобы было видно, что видео открыто и просмотрено до середины.</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="tnum">3</div>
+      <div class="tbody">
+        <div>Пришлите <b>скриншот</b>, где вы отправили вот это сообщение в <b>Doubao</b>:</div>
+        <div class="sub">
+          Привет, я очень давно учу китайский и хотел бы, чтобы в этом чате я писал фпвшу на русском или китайском и ты тут же присылала что-то вроде:<br><br>
+          💭 联想<br>
+          liánxiǎng<br>
+          ассоциация, ассоциировать<br><br>
+          ✅ Жирные ключевые слова:<br>
+          联 lián — связывать<br>
+          想 xiǎng — думать<br><br>
+          📌 Разбор<br>
+          Когда одна мысль/слово вызывает другую мысль — это 联想. Очень полезное слово для HSK6.<br><br>
+          Примеры:<br>
+          💭 看到红场，我联想到莫斯科。<br>
+          kàn dào Hóngchǎng, wǒ liánxiǎng dào Mòsīkē.<br>
+          Увидев Красную площадь, у меня возникает ассоциация с Москвой.<br><br>
+          💭 联想记忆<br>
+          liánxiǎng jìyì<br>
+          запоминание через ассоциации (твой метод для слов!)<br><br>
+          📌 Ещё вариант (существительное, официальное):<br>
+          🏛️ 协会 xiéhuì — ассоциация (организация, союз людей)<br>
+          Пример: 作家协会 xiéhuì — ассоциация писателей<br><br>
+          ⚠️ Важно различать:<br>
+          ✅ 联想 liánxiǎng — мысленная ассоциация (что ты делаешь при изучении слов)<br>
+          ✅ 协会 xiéhuì — организация, ассоциация (юридическая группа)<br><br>
+          Фраза для твоей тетради:<br>
+          💭 用联想记单词很有用。<br>
+          yòng liánxiǎng jì dāncí hěn yǒu yòng.<br>
+          Запоминать слова через ассоциации полезно.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. ПИСЬМЕННАЯ ЧАСТЬ ══════════ -->
+  <section>
+    <h2><span class="num">2</span> Письменная часть</h2>
+
+    <div class="prompt-box">
+      <span class="lbl">Задача</span>
+      <div>Из <b>трёх ресурсов</b>: ваша переписка в <b>DeepSeek</b> за сегодня (не забудьте её — я проверю), ссылки, и моего списка — сложите всё вместе и <b>выпишите 12 слов/фраз</b>.</div>
+    </div>
+
+    <div class="prompt-box" style="background:var(--green-soft);border-color:#cfe8da;">
+      <span class="lbl" style="color:var(--green);background:#d6ece1;">Формат</span>
+      <div><b>Иероглиф</b> пиньинь <b>=</b> перевод на русский</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. СПИСОК ФРАЗ ══════════ -->
+  <section>
+    <h2><span class="num">3</span> 📝 Сборник всех фраз</h2>
+
+    <div class="phr-list">
+
+      <div class="phr">
+        <div class="emoji">👀</div>
+        <div class="pbody">
+          <div class="zh"><b>露面</b></div>
+          <div class="pinyin"><b>lòu miàn</b></div>
+          <div class="trans">показаться, показать лицо</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">👀</div>
+        <div class="pbody">
+          <div class="zh">请大家<b>露面</b></div>
+          <div class="pinyin">qǐng dàjiā <b>lòu miàn</b></div>
+          <div class="trans">Пожалуйста, все покажитесь (покажите лица / камеру)</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🎤</div>
+        <div class="pbody">
+          <div class="zh">请大家<b>打开麦克风</b></div>
+          <div class="pinyin">qǐng dàjiā <b>dǎkāi màikèfēng</b></div>
+          <div class="trans">Пожалуйста, все включите микрофон</div>
+          <div class="note"><b>打开</b> dǎkāi — включить · <b>麦克风</b> màikèfēng — микрофон</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">📍</div>
+        <div class="pbody">
+          <div class="zh"><b>打开标记</b></div>
+          <div class="pinyin"><b>dǎkāi biāojì</b></div>
+          <div class="trans">Включить маркеры / отметки</div>
+          <div class="note"><b>标记</b> biāojì — маркер, пометка</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🌿</div>
+        <div class="pbody">
+          <div class="zh"><b>自然</b></div>
+          <div class="pinyin"><b>zì rán</b></div>
+          <div class="trans">естественный, непринуждённый</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">📱</div>
+        <div class="pbody">
+          <div class="zh"><b>手机</b></div>
+          <div class="pinyin"><b>shǒujī</b></div>
+          <div class="trans">мобильный телефон, смартфон</div>
+          <div class="note"><b>手</b> shǒu — рука · <b>机</b> jī — аппарат</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🙅</div>
+        <div class="pbody">
+          <div class="zh"><b>摆脱了</b></div>
+          <div class="pinyin"><b>bǎituō le</b></div>
+          <div class="trans">избавился / избавилась от чего-то</div>
+          <div class="note"><b>摆脱</b> bǎituō — избавиться</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🤫</div>
+        <div class="pbody">
+          <div class="zh"><b>这时候</b>，我们<b>没说话</b></div>
+          <div class="pinyin"><b>zhè shíhou</b>, wǒmen <b>méi shuō huà</b></div>
+          <div class="trans">В этот момент мы молчали</div>
+          <div class="note"><b>这时候</b> zhè shíhou — в этот момент · <b>没</b> méi — не (прошлое)</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🤷</div>
+        <div class="pbody">
+          <div class="zh"><b>随便</b></div>
+          <div class="pinyin"><b>suíbiàn</b></div>
+          <div class="trans">всё равно, как угодно</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">📖</div>
+        <div class="pbody">
+          <div class="zh"><b>读</b></div>
+          <div class="pinyin"><b>dú</b> (2 тон)</div>
+          <div class="trans">читать</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🗣️</div>
+        <div class="pbody">
+          <div class="zh"><b>口音的特点</b></div>
+          <div class="pinyin"><b>kǒuyīn de tèdiǎn</b></div>
+          <div class="trans">особенности акцента</div>
+          <div class="note"><b>口音</b> kǒuyīn — акцент · <b>特点</b> tèdiǎn — особенность</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">⏱️</div>
+        <div class="pbody">
+          <div class="zh"><b>随时</b></div>
+          <div class="pinyin"><b>suíshí</b></div>
+          <div class="trans">в любое время</div>
+          <div class="note"><b>随</b> suí — любой · <b>时</b> shí — время</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🎵</div>
+        <div class="pbody">
+          <div class="zh">我们很难<b>把握节奏</b></div>
+          <div class="pinyin">wǒmen hěn nán <b>bǎwò jiézòu</b></div>
+          <div class="trans">Нам сложно улавливать ритм</div>
+          <div class="note"><b>把握</b> bǎwò — уловить · <b>节奏</b> jiézòu — ритм</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🏛️</div>
+        <div class="pbody">
+          <div class="zh"><b>红场</b></div>
+          <div class="pinyin"><b>Hóngchǎng</b></div>
+          <div class="trans">Красная площадь</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🔤</div>
+        <div class="pbody">
+          <div class="zh"><b>翻译</b></div>
+          <div class="pinyin"><b>fānyì</b></div>
+          <div class="trans">переводить; перевод</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">💭</div>
+        <div class="pbody">
+          <div class="zh"><b>联想</b></div>
+          <div class="pinyin"><b>liánxiǎng</b></div>
+          <div class="trans">ассоциация, ассоциировать</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">💭</div>
+        <div class="pbody">
+          <div class="zh">看到红场，我<b>联想到</b>莫斯科。</div>
+          <div class="pinyin">kàn dào Hóngchǎng, wǒ <b>liánxiǎng</b> dào Mòsīkē.</div>
+          <div class="trans">Увидев Красную площадь, у меня возникает ассоциация с Москвой.</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">💭</div>
+        <div class="pbody">
+          <div class="zh"><b>联想记忆</b></div>
+          <div class="pinyin"><b>liánxiǎng jìyì</b></div>
+          <div class="trans">запоминание через ассоциации</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">😵</div>
+        <div class="pbody">
+          <div class="zh">我<b>乱了</b></div>
+          <div class="pinyin">wǒ <b>luàn le</b></div>
+          <div class="trans">Я сбилась, запуталась</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">👍</div>
+        <div class="pbody">
+          <div class="zh"><b>有道理</b></div>
+          <div class="pinyin"><b>yǒu dàolǐ</b></div>
+          <div class="trans">имеет смысл, разумно</div>
+          <div class="note"><b>道理</b> dàolǐ — логика, смысл</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">💭</div>
+        <div class="pbody">
+          <div class="zh"><b>思维跳跃</b></div>
+          <div class="pinyin"><b>sīwéi tiàoyuè</b></div>
+          <div class="trans">перескакивать с темы на тему, скачки мыслей</div>
+          <div class="note"><b>思维</b> sīwéi — мышление · <b>跳跃</b> tiàoyuè — прыгать, перескакивать</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">⏳</div>
+        <div class="pbody">
+          <div class="zh"><b>延长</b></div>
+          <div class="pinyin"><b>yáncháng</b></div>
+          <div class="trans">продлить, удлинить</div>
+          <div class="note"><b>延</b> yán — продолжать · <b>长</b> cháng — длинный</div>
+        </div>
+      </div>
+
+      <div class="phr">
+        <div class="emoji">🌱</div>
+        <div class="pbody">
+          <div class="zh"><b>年轻</b></div>
+          <div class="pinyin"><b>niánqīng</b></div>
+          <div class="trans">молодой</div>
+          <div class="note"><b>年</b> nián — возраст · <b>轻</b> qīng — лёгкий, малый по возрасту</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ 4. ИТОГОВЫЕ 12 ══════════ -->
+  <section>
+    <h2><span class="num">4</span> Итог: 12 слов/фраз</h2>
+
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <div class="final">
+
+        <div class="fitem">
+          <span><span class="fzh"><b>露面</b></span> <span class="fpinyin"><b>lòu miàn</b></span> <span class="farrow">=</span> <span class="ftrans">показаться, показать лицо</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>打开麦克风</b></span> <span class="fpinyin"><b>dǎkāi màikèfēng</b></span> <span class="farrow">=</span> <span class="ftrans">включить микрофон</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>自然</b></span> <span class="fpinyin"><b>zì rán</b></span> <span class="farrow">=</span> <span class="ftrans">естественный, непринуждённый</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>手机</b></span> <span class="fpinyin"><b>shǒujī</b></span> <span class="farrow">=</span> <span class="ftrans">мобильный телефон, смартфон</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>摆脱了</b></span> <span class="fpinyin"><b>bǎituō le</b></span> <span class="farrow">=</span> <span class="ftrans">избавился / избавилась от чего-то</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>这时候，我们没说话</b></span> <span class="fpinyin"><b>zhè shíhou, wǒmen méi shuō huà</b></span> <span class="farrow">=</span> <span class="ftrans">в этот момент мы молчали</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>随便</b></span> <span class="fpinyin"><b>suíbiàn</b></span> <span class="farrow">=</span> <span class="ftrans">всё равно, как угодно</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>随时</b></span> <span class="fpinyin"><b>suíshí</b></span> <span class="farrow">=</span> <span class="ftrans">в любое время</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>把握节奏</b></span> <span class="fpinyin"><b>bǎwò jiézòu</b></span> <span class="farrow">=</span> <span class="ftrans">улавливать ритм</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>联想</b></span> <span class="fpinyin"><b>liánxiǎng</b></span> <span class="farrow">=</span> <span class="ftrans">ассоциация, ассоциировать</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>有道理</b></span> <span class="fpinyin"><b>yǒu dàolǐ</b></span> <span class="farrow">=</span> <span class="ftrans">имеет смысл, разумно</span></span>
+        </div>
+
+        <div class="fitem">
+          <span><span class="fzh"><b>思维跳跃</b></span> <span class="fpinyin"><b>sīwéi tiàoyuè</b></span> <span class="farrow">=</span> <span class="ftrans">перескакивать с темы на тему, скачки мыслей</span></span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
