@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДЗ на пятницу — 15 выражений + видео</title>
+<style>
+  :root{
+    --bg:#f4f1eb;
+    --card:#ffffff;
+    --ink:#2b2b2b;
+    --muted:#7a7a7a;
+    --line:#e6e1db;
+    --accent:#c0392b;
+    --accent-soft:#fdf0ee;
+    --blue:#2f6f9f;
+    --blue-soft:#eef4f9;
+    --green:#2e7d5b;
+    --green-soft:#edf6f1;
+    --yellow:#fff8e1;
+    --yellow-line:#f0e0a8;
+    --purple:#7a5aa8;
+    --purple-soft:#f3eefa;
+    --orange:#d97a2b;
+    --orange-soft:#fdf3ea;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:0 0 80px;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    line-height:1.7;
+    font-size:16px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+
+  header{
+    background:linear-gradient(135deg,#2b2b2b 0%,#4a4a4a 55%,#5a5248 100%);
+    color:#fff;
+    padding:40px 0 34px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    right:-50px;top:-50px;
+    width:220px;height:220px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    left:-30px;bottom:-60px;
+    width:160px;height:160px;
+    border-radius:50%;
+    background:rgba(255,255,255,.03);
+  }
+  header h1{
+    margin:0 0 8px;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:.3px;
+    position:relative;
+    z-index:1;
+  }
+  header p{
+    margin:0;
+    color:#d0d0d0;
+    font-size:15px;
+    position:relative;
+    z-index:1;
+  }
+  header .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    padding:4px 12px;
+    border-radius:999px;
+    margin-bottom:12px;
+    position:relative;
+    z-index:1;
+  }
+
+  section{margin-bottom:40px;}
+  h2{
+    font-size:20px;
+    margin:0 0 18px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  h2 .num{
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    width:30px;height:30px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#3a3a3a,#5a5248);
+    color:#fff;
+    font-size:14px;
+    flex-shrink:0;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+
+  .task{
+    display:flex;
+    gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+    border-left:4px solid var(--accent);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .task:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(0,0,0,.07);
+  }
+  .task .tnum{
+    flex-shrink:0;
+    width:38px;height:38px;
+    border-radius:12px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-weight:800;
+    font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .task .tbody{flex:1;min-width:0;}
+  .task .tbody a{
+    color:var(--blue);
+    text-decoration:none;
+    border-bottom:1px dashed var(--blue);
+    word-break:break-all;
+  }
+  .task .tbody a:hover{border-bottom-style:solid;}
+  .task .tbody b{color:var(--accent);}
+  .task .tbody .sub{
+    font-size:14px;
+    color:var(--muted);
+    margin-top:8px;
+    background:var(--yellow);
+    border-radius:8px;
+    padding:10px 14px;
+    border:1px solid var(--yellow-line);
+  }
+
+  .prompt-box{
+    background:var(--blue-soft);
+    border:1px solid #cfe0ee;
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:20px;
+    font-size:15px;
+  }
+  .prompt-box b{color:var(--blue);}
+  .prompt-box .lbl{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:var(--blue);
+    background:#dbe9f4;
+    padding:2px 9px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+
+  .format-box{
+    background:var(--green-soft);
+    border:1px solid #cfe8da;
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:20px;
+    font-size:15px;
+  }
+  .format-box b{color:var(--green);}
+  .format-box .lbl{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:var(--green);
+    background:#d6ece1;
+    padding:2px 9px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+
+  .tip{
+    display:flex;
+    gap:13px;
+    background:var(--purple-soft);
+    border-left:4px solid var(--purple);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:13px;
+    font-size:15px;
+  }
+  .tip .ico{flex-shrink:0;font-size:19px;line-height:1.4;}
+  .tip b{color:var(--purple);}
+
+  .warn{
+    display:flex;
+    gap:13px;
+    background:var(--accent-soft);
+    border-left:4px solid var(--accent);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:13px;
+    font-size:15px;
+  }
+  .warn .ico{flex-shrink:0;font-size:19px;}
+  .warn b{color:var(--accent);}
+
+  .final{
+    counter-reset:fc;
+    display:grid;
+    gap:8px;
+  }
+  .final .fitem{
+    counter-increment:fc;
+    display:flex;
+    gap:14px;
+    align-items:baseline;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:13px 18px;
+    border-left:4px solid var(--purple);
+  }
+  .final .fitem::before{
+    content:counter(fc);
+    flex-shrink:0;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--purple-soft);
+    color:var(--purple);
+    font-weight:800;
+    font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .final .fzh{font-size:17px;font-weight:700;}
+  .final .fzh b{color:var(--accent);font-weight:800;}
+  .final .fpinyin{font-size:13px;color:var(--blue);font-style:italic;}
+  .final .fpinyin b{color:var(--accent);font-weight:800;font-style:normal;}
+  .final .farrow{color:var(--muted);font-size:16px;}
+  .final .ftrans{font-size:15px;color:var(--ink);font-weight:500;}
+
+  /* тоны стрелочками */
+  .tone{
+    font-size:12px;
+    color:var(--blue);
+    font-weight:700;
+    letter-spacing:.5px;
+  }
+  .tone-up{color:#2f6f9f;}
+  .tone-down{color:#c0392b;}
+  .tone-flat{color:#2e7d5b;}
+
+  @media (max-width:600px){
+    header h1{font-size:22px;}
+    .task{gap:12px;padding:16px 16px;}
+    .task .tnum{width:32px;height:32px;font-size:16px;}
+    .final .fitem{padding:11px 14px;gap:10px;}
+    .final .fzh{font-size:15px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">Домашнее задание · пятница</span>
+    <h1>15 выражений + три видео</h1>
+    <p>Тетрадь с новой техникой тонов и три скриншота с середины видео</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ══════════ 1. ВЫРАЖЕНИЯ ══════════ -->
+  <section>
+    <h2><span class="num">1</span> 15 выражений и грамматических оборотов</h2>
+
+    <div class="prompt-box">
+      <span class="lbl">Задача</span>
+      <div>Выписать <b>15 выражений и грамматических оборотов</b> с новой техникой: тоны показываете <b>стрелочками</b>, пиньинь пишете <b>только частично</b> над иероглифами. Перевод — <b>справа со знаком равно</b>.</div>
+    </div>
+
+    <div class="format-box">
+      <span class="lbl">Формат</span>
+      <div><b>Иероглиф</b> (частичный пиньинь + стрелки тонов) <b>=</b> перевод</div>
+    </div>
+
+    <div class="tip">
+      <span class="ico">✍️</span>
+      <div><b>Новая техника:</b> тоны стрелочками — ↗ (2-й), ↘ (4-й), ˉ (1-й), ˇ (3-й). Пиньинь пишем только частично над иероглифами, чтобы тренировать узнавание.</div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <div class="final">
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+        <div class="fitem"><span><span class="fzh">＿ ＿＿＿＿</span> <span class="fpinyin">＿ ＿＿ ＿</span> <span class="farrow">=</span> <span class="ftrans">＿＿＿＿</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. СЯОХУНШУ ══════════ -->
+  <section>
+    <h2><span class="num">2</span> Сяохуншу: три ролика с канала 邵老师</h2>
+
+    <div class="task">
+      <div class="tnum">2</div>
+      <div class="tbody">
+        <div>Скинуть <b>три скриншота</b>, где вы на середине смотрите в <b>Сяохуншу</b> три ролика с канала <b>邵老师</b>.</div>
+        <div class="sub">Три разных ролика — три скриншота с середины просмотра.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. BILIBILI ══════════ -->
+  <section>
+    <h2><span class="num">3</span> Bilibili: мультик 开心球</h2>
+
+    <div class="task">
+      <div class="tnum">3</div>
+      <div class="tbody">
+        <div>На <b>Bilibili</b> любую серию мультика <b>开心球</b> — прислать <b>скриншот с середины</b>.</div>
+        <div class="sub">Любая серия, главное — кадр с середины просмотра.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ПРИМЕЧАНИЕ ══════════ -->
+  <section>
+    <h2><span class="num">4</span> Примечание</h2>
+
+    <div class="warn" style="background:var(--blue-soft);border-left-color:var(--blue);">
+      <span class="ico">📅</span>
+      <div>Вы уже学了如何安排好时间、不用放弃.</div>
+    </div>
+
+    <div class="tip">
+      <span class="ico">⏰</span>
+      <div>Если вы привыкли <b>в вт выделять время</b>, то значит так и оставляем время для китайского. Так как <b>на третий день после урока уже больше половины забывается</b>.</div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
