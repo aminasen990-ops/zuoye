@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДЗ на воскресенье — таблица, Doubao, 开心球</title>
+<style>
+  :root{
+    --bg:#f4f1eb;
+    --card:#ffffff;
+    --ink:#2b2b2b;
+    --muted:#7a7a7a;
+    --line:#e6e1db;
+    --accent:#c0392b;
+    --accent-soft:#fdf0ee;
+    --blue:#2f6f9f;
+    --blue-soft:#eef4f9;
+    --green:#2e7d5b;
+    --green-soft:#edf6f1;
+    --yellow:#fff8e1;
+    --yellow-line:#f0e0a8;
+    --purple:#7a5aa8;
+    --purple-soft:#f3eefa;
+    --orange:#d97a2b;
+    --orange-soft:#fdf3ea;
+    --teal:#1f7a7a;
+    --teal-soft:#e9f4f4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:0 0 80px;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    line-height:1.7;
+    font-size:16px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+
+  header{
+    background:linear-gradient(135deg,#1f1f1f 0%,#3a3a3a 50%,#4a4038 100%);
+    color:#fff;
+    padding:42px 0 36px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    right:-60px;top:-60px;
+    width:240px;height:240px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    left:-40px;bottom:-70px;
+    width:180px;height:180px;
+    border-radius:50%;
+    background:rgba(255,255,255,.03);
+  }
+  header h1{
+    margin:0 0 8px;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:.3px;
+    position:relative;
+    z-index:1;
+  }
+  header p{
+    margin:0;
+    color:#d0d0d0;
+    font-size:15px;
+    position:relative;
+    z-index:1;
+  }
+  header .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    padding:4px 12px;
+    border-radius:999px;
+    margin-bottom:12px;
+    position:relative;
+    z-index:1;
+  }
+
+  section{margin-bottom:44px;}
+  h2{
+    font-size:20px;
+    margin:0 0 18px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  h2 .num{
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    width:30px;height:30px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#2b2b2b,#4a4038);
+    color:#fff;
+    font-size:14px;
+    flex-shrink:0;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+
+  .task{
+    display:flex;
+    gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+    border-left:4px solid var(--accent);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .task:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(0,0,0,.07);
+  }
+  .task .tnum{
+    flex-shrink:0;
+    width:38px;height:38px;
+    border-radius:12px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-weight:800;
+    font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .task .tbody{flex:1;min-width:0;}
+  .task .tbody a{
+    color:var(--blue);
+    text-decoration:none;
+    border-bottom:1px dashed var(--blue);
+    word-break:break-all;
+  }
+  .task .tbody a:hover{border-bottom-style:solid;}
+  .task .tbody b{color:var(--accent);}
+  .task .tbody .sub{
+    font-size:14px;
+    color:var(--muted);
+    margin-top:8px;
+    background:var(--yellow);
+    border-radius:8px;
+    padding:10px 14px;
+    border:1px solid var(--yellow-line);
+  }
+
+  .prompt-box{
+    background:var(--blue-soft);
+    border:1px solid #cfe0ee;
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:20px;
+    font-size:15px;
+  }
+  .prompt-box b{color:var(--blue);}
+  .prompt-box .lbl{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:var(--blue);
+    background:#dbe9f4;
+    padding:2px 9px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+
+  .format-box{
+    background:var(--green-soft);
+    border:1px solid #cfe8da;
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:20px;
+    font-size:15px;
+  }
+  .format-box b{color:var(--green);}
+  .format-box .lbl{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:var(--green);
+    background:#d6ece1;
+    padding:2px 9px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+
+  .tip{
+    display:flex;
+    gap:13px;
+    background:var(--purple-soft);
+    border-left:4px solid var(--purple);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:13px;
+    font-size:15px;
+  }
+  .tip .ico{flex-shrink:0;font-size:19px;line-height:1.4;}
+  .tip b{color:var(--purple);}
+
+  .warn{
+    display:flex;
+    gap:13px;
+    background:var(--accent-soft);
+    border-left:4px solid var(--accent);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:13px;
+    font-size:15px;
+  }
+  .warn .ico{flex-shrink:0;font-size:19px;}
+  .warn b{color:var(--accent);}
+
+  .gold{
+    background:var(--yellow);
+    border:1px solid var(--yellow-line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+  }
+  .gold .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:#8a6d1f;
+    background:#f3e6b8;
+    padding:2px 9px;
+    border-radius:6px;
+    margin-bottom:10px;
+  }
+  .gold p{margin:0 0 8px;font-size:15px;}
+  .gold p:last-child{margin-bottom:0;}
+
+  .steps{
+    counter-reset:st;
+    display:grid;
+    gap:12px;
+  }
+  .step{
+    counter-increment:st;
+    display:flex;
+    gap:15px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    border-left:4px solid var(--teal);
+  }
+  .step::before{
+    content:counter(st);
+    flex-shrink:0;
+    width:30px;height:30px;
+    border-radius:50%;
+    background:var(--teal-soft);
+    color:var(--teal);
+    font-weight:800;
+    font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step .sbody{flex:1;min-width:0;font-size:15px;}
+  .step .sbody b{color:var(--teal);}
+
+  .sched{
+    display:grid;
+    gap:8px;
+  }
+  .sched .row{
+    display:flex;
+    gap:14px;
+    align-items:baseline;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 18px;
+  }
+  .sched .lbl2{
+    flex-shrink:0;
+    font-size:13px;
+    font-weight:700;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    width:110px;
+  }
+  .sched .val{flex:1;min-width:0;font-size:15px;}
+  .sched .val b{color:var(--accent);}
+
+  @media (max-width:600px){
+    header h1{font-size:22px;}
+    .task{gap:12px;padding:16px 16px;}
+    .task .tnum{width:32px;height:32px;font-size:16px;}
+    .sched .row{flex-direction:column;gap:4px;}
+    .sched .lbl2{width:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">Домашнее задание · воскресенье</span>
+    <h1>Таблица звуков ×3, промпт в Doubao, 开心球 без субтитров</h1>
+    <p>Самостоятельность, китайская личность и ежедневный фон мультиков</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ══════════ ПРИНЦИП ══════════ -->
+  <section>
+    <h2><span class="num">★</span> Главный принцип</h2>
+
+    <div class="gold">
+      <span class="tag">Установка</span>
+      <p>Ваше обучение и ваши действия по улучшению должны быть такими, что <b>если представить, что сейчас я исчезну, исправлюсь и даже связи не смогу поддерживать — то в вашем обучении китайским ничего не изменится</b>.</p>
+      <p>Я делюсь советами — вы их применяете. Я не даю пинок. Здесь, например, наши китайские учителя один раз сказали — <b>всё</b>, вы просто благодарите за мудрость и на полную катушку применяете его.</p>
+    </div>
+
+    <div class="tip">
+      <span class="ico">🧬</span>
+      <div><b>Учитесь так, чтобы ваша китайская личность отображала вашу русскую</b> — чтобы с каждым разом они всё больше походили на вас в жизни: ваши шутки, приколы, цитаты и поговорки, которые вы любите использовать.</div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--orange);">
+      <p style="margin:0 0 8px;"><b style="color:var(--orange);">Пример:</b> я учу китайцев — не говорю «хорошо», а время от времени говорю «пока не родила». Не говорю «понял» — говорю «понял, принял, обработал».</p>
+      <p style="margin:0 0 8px;">Это не искусственное усложнение «сродных» фраз. И не обязательно всегда говорить <b>累死了</b>, если Амина так научила. Жато — про то, как отражать свою индивидуальность в языке. Я лично так и по-русски ответила бы: «принял, обработал» и «пока не родила». Значит, я ищу аналог в китайском: <b>还没死</b>.</p>
+      <p style="margin:0;font-size:14px;color:var(--muted);">Не искусственно — а через себя. Чтобы китайский звучал как вы.</p>
+    </div>
+
+    <div class="warn">
+      <span class="ico">🗑️</span>
+      <div><b>Удаляем словарики и совершенствуем свой словарик в Doubao.</b></div>
+    </div>
+  </section>
+
+  <!-- ══════════ ЧАСТЬ 1 ══════════ -->
+  <section>
+    <h2><span class="num">1</span> Часть первая: таблица звуков ×3</h2>
+
+    <div class="task">
+      <div class="tnum">1</div>
+      <div class="tbody">
+        <div><b>Три раза переписать таблицу</b> (согласные и гласные звуки).</div>
+        <div class="sub">Найти самостоятельно.</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="ico">🔍</span>
+      <div>Таблицу ищете сами — это часть навыка. Переписываете от руки три раза, чтобы рука запомнила.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ ЧАСТЬ 2 ══════════ -->
+  <section>
+    <h2><span class="num">2</span> Часть вторая: промпт в тот самый чат Doubao</h2>
+
+    <div class="prompt-box">
+      <span class="lbl">Куда вставить</span>
+      <div>Вставить этот промпт <b>в тот самый чат</b>, куда вы уже присылали прошлый промпт. Не понимаю, почему я обучаю ваш промпт — вы тоже можете этому время уделить совсем немного.</div>
+    </div>
+
+    <div class="format-box">
+      <span class="lbl">Промпт (вставить целиком)</span>
+      <div style="white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.8;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:8px;">разбор улучши
+
+помни про 6 шагов для каждого
+
+эмодзи по смыслу перед иероглифом
+иероглиф, пиньинь, переводы
+
+мнемотехнику, очень краткую историю, разбор двух иероглифов и их соединение, чтобы я навсегда запомнила написание, возможно произношение
+
+потом третьим шагом три коллокации, которые приходят в голову именно грамотной современной культурной молодой китаянке студентке, как только она слышит это слово, как бы первые ассоциации
+
+а потом четвёртым шагом пример предложения, подходящий для экзамена или жизненной ситуации, забавной
+
+пятым шагом напиши нюансы, как будто я с носителем общаюсь, умеющим подмечать семантические тонкости
+
+потом если нужно что-то добавить связанное — вот здесь как раз только оформляй эффективно для учёбы, и у коллокаций у каждой свой эмодзи по смыслу перед ней
+
+и отступы и структурность не забывай, не торопись. У коллокаций пиньинь и перевод нужен.</div>
+    </div>
+
+    <h3 style="font-size:15px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:24px 0 12px;">6 шагов — что должен дать разбор</h3>
+
+    <div class="steps">
+      <div class="step"><div class="sbody"><b>Эмодзи по смыслу</b> перед иероглифом + иероглиф, пиньинь, перевод.</div></div>
+      <div class="step"><div class="sbody"><b>Мнемотехника:</b> очень краткая история, разбор двух иероглифов и их соединение — чтобы навсегда запомнить написание и, возможно, произношение.</div></div>
+      <div class="step"><div class="sbody"><b>Три коллокации</b>, которые приходят в голову именно грамотной современной культурной молодой китаянке-студентке, как только она слышит это слово — первые ассоциации. У каждой свой эмодзи, пиньинь и перевод.</div></div>
+      <div class="step"><div class="sbody"><b>Пример предложения</b>, подходящий для экзамена или жизненной ситуации — забавной.</div></div>
+      <div class="step"><div class="sbody"><b>Нюансы</b> — как будто я общаюсь с носителем, умеющим подмечать семантические тонкости.</div></div>
+      <div class="step"><div class="sbody"><b>Дополнительно</b> — если нужно что-то добавить связанное, оформляй эффективно для учёбы. Отступы и структурность не забывай, не торопись.</div></div>
+    </div>
+  </section>
+
+  <!-- ══════════ ЧАСТЬ 3 ══════════ -->
+  <section>
+    <h2><span class="num">3</span> Часть третья: 开心球 на скорости 1,5× без субтитров</h2>
+
+    <div class="task">
+      <div class="tnum">3</div>
+      <div class="tbody">
+        <div>Посмотреть серию <b>开心球</b> на скорости <b>1,5×</b> — прислать <b>скриншот с середины БЕЗ СУБТИТРОВ</b>.</div>
+        <div class="sub">Ссылка: <a href="https://www.bilibili.com/video/BV1DqNv6aERv?vd_source=71130ef9a2eacffd6981e5789b2411fd" target="_blank" rel="noopener">bilibili.com/video/BV1DqNv6aERv</a> — 【全52集【平博士密码】第二季 | 诺贝尔奖科普动画，激发孩子科学思维与创造力】</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="ico">👂</span>
+      <div><b>Ваша задача</b> — пытаться улавливать как можно БОЛЬШЕ и на основе этого дополнять иную информацию, которая идёт к визуалу.</div>
+    </div>
+
+    <div class="warn">
+      <span class="ico">🚫</span>
+      <div><b>Чего нельзя:</b> смотреть только на визуал и от него исключительно предполагать, что говорят они.</div>
+    </div>
+
+    <div class="warn" style="background:var(--orange-soft);border-left-color:var(--orange);">
+      <span class="ico">💪</span>
+      <div>Вы пока будете убегать или лениться, или бояться, или находить постоянно оправдания — <b>ничего не добьётесь</b>. Берите пример с китайцев: эти бедняжки до 23 учатся в библиотеке, при этом ходят в спортзал и очень ценят семейные ценности. В два месяца китайского НГ все мчатся к родным в свои города — нам стоит перенять их качество.</div>
+    </div>
+
+    <div class="tip">
+      <span class="ico">📈</span>
+      <div>После <b>двух недель ежедневного</b> просмотра мультиков на фоне начнётся сильный прогресс.</div>
+    </div>
+
+    <div class="tip">
+      <span class="ico">🙈</span>
+      <div>А знаемом как — <b>исправь вообще нельзя смотреть, опустить экран телефона и просто слушать</b>. Вы можете 5 минут сидя слушать, две минуты походить, а потом опять вернуться.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ ЧЕКЛИСТ ══════════ -->
+  <section>
+    <h2><span class="num">4</span> Чеклист: что прислать</h2>
+    <div class="sched">
+      <div class="row"><div class="lbl2">Таблица</div><div class="val"><b>3 раза</b> переписанная таблица согласных и гласных (найти самостоятельно)</div></div>
+      <div class="row"><div class="lbl2">Doubao</div><div class="val">Промпт вставлен в <b>тот самый чат</b>, разбор по 6 шагам</div></div>
+      <div class="row"><div class="lbl2">开心球</div><div class="val"><b>Скриншот с середины</b> серии на 1,5× <b>без субтитров</b></div></div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
