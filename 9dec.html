@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДЗ на среду — 15 выражений + прошлое ДЗ + отдых</title>
+<style>
+  :root{
+    --bg:#f4f1eb;
+    --card:#ffffff;
+    --ink:#2b2b2b;
+    --muted:#7a7a7a;
+    --line:#e6e1db;
+    --accent:#c0392b;
+    --accent-soft:#fdf0ee;
+    --blue:#2f6f9f;
+    --blue-soft:#eef4f9;
+    --green:#2e7d5b;
+    --green-soft:#edf6f1;
+    --yellow:#fff8e1;
+    --yellow-line:#f0e0a8;
+    --purple:#7a5aa8;
+    --purple-soft:#f3eefa;
+    --orange:#d97a2b;
+    --orange-soft:#fdf3ea;
+    --teal:#1f7a7a;
+    --teal-soft:#e9f4f4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:0 0 80px;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    line-height:1.7;
+    font-size:16px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+
+  header{
+    background:linear-gradient(135deg,#1f1f1f 0%,#3a3a3a 50%,#4a4038 100%);
+    color:#fff;
+    padding:42px 0 36px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    right:-60px;top:-60px;
+    width:240px;height:240px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    left:-40px;bottom:-70px;
+    width:180px;height:180px;
+    border-radius:50%;
+    background:rgba(255,255,255,.03);
+  }
+  header h1{
+    margin:0 0 8px;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:.3px;
+    position:relative;
+    z-index:1;
+  }
+  header p{
+    margin:0;
+    color:#d0d0d0;
+    font-size:15px;
+    position:relative;
+    z-index:1;
+  }
+  header .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    padding:4px 12px;
+    border-radius:999px;
+    margin-bottom:12px;
+    position:relative;
+    z-index:1;
+  }
+
+  section{margin-bottom:44px;}
+  h2{
+    font-size:20px;
+    margin:0 0 18px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  h2 .num{
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    width:30px;height:30px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#2b2b2b,#4a4038);
+    color:#fff;
+    font-size:14px;
+    flex-shrink:0;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+
+  .task{
+    display:flex;
+    gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+    border-left:4px solid var(--accent);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .task:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(0,0,0,.07);
+  }
+  .task .tnum{
+    flex-shrink:0;
+    width:38px;height:38px;
+    border-radius:12px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-weight:800;
+    font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .task .tbody{flex:1;min-width:0;}
+  .task .tbody a{
+    color:var(--blue);
+    text-decoration:none;
+    border-bottom:1px dashed var(--blue);
+    word-break:break-all;
+  }
+  .task .tbody a:hover{border-bottom-style:solid;}
+  .task .tbody b{color:var(--accent);}
+  .task .tbody .sub{
+    font-size:14px;
+    color:var(--muted);
+    margin-top:8px;
+    background:var(--yellow);
+    border-radius:8px;
+    padding:10px 14px;
+    border:1px solid var(--yellow-line);
+  }
+
+  .prompt-box{
+    background:var(--blue-soft);
+    border:1px solid #cfe0ee;
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:20px;
+    font-size:15px;
+  }
+  .prompt-box b{color:var(--blue);}
+  .prompt-box .lbl{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:var(--blue);
+    background:#dbe9f4;
+    padding:2px 9px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+
+  .format-box{
+    background:var(--green-soft);
+    border:1px solid #cfe8da;
+    border-radius:12px;
+    padding:18px 20px;
+    margin-bottom:20px;
+    font-size:15px;
+  }
+  .format-box b{color:var(--green);}
+  .format-box .lbl{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:var(--green);
+    background:#d6ece1;
+    padding:2px 9px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+
+  .tip{
+    display:flex;
+    gap:13px;
+    background:var(--purple-soft);
+    border-left:4px solid var(--purple);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:13px;
+    font-size:15px;
+  }
+  .tip .ico{flex-shrink:0;font-size:19px;line-height:1.4;}
+  .tip b{color:var(--purple);}
+
+  .warn{
+    display:flex;
+    gap:13px;
+    background:var(--accent-soft);
+    border-left:4px solid var(--accent);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:13px;
+    font-size:15px;
+  }
+  .warn .ico{flex-shrink:0;font-size:19px;}
+  .warn b{color:var(--accent);}
+
+  .gold{
+    background:var(--yellow);
+    border:1px solid var(--yellow-line);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:16px;
+  }
+  .gold .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:#8a6d1f;
+    background:#f3e6b8;
+    padding:2px 9px;
+    border-radius:6px;
+    margin-bottom:10px;
+  }
+  .gold p{margin:0 0 8px;font-size:15px;}
+  .gold p:last-child{margin-bottom:0;}
+
+  .vocab{
+    display:grid;
+    gap:9px;
+  }
+  .vocab .vcard{
+    display:flex;
+    gap:14px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 18px;
+    border-left:4px solid var(--blue);
+  }
+  .vocab .vnum{
+    flex-shrink:0;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--blue-soft);
+    color:var(--blue);
+    font-weight:800;
+    font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .vocab .vbody{flex:1;min-width:0;}
+  .vocab .vzh{font-size:17px;font-weight:700;}
+  .vocab .vpinyin{font-size:13px;color:var(--blue);font-style:italic;}
+  .vocab .vtrans{font-size:14px;color:var(--muted);margin-top:2px;}
+
+  .sched{
+    display:grid;
+    gap:8px;
+  }
+  .sched .row{
+    display:flex;
+    gap:14px;
+    align-items:baseline;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 18px;
+  }
+  .sched .lbl2{
+    flex-shrink:0;
+    font-size:13px;
+    font-weight:700;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    width:150px;
+  }
+  .sched .val{flex:1;min-width:0;font-size:15px;}
+  .sched .val b{color:var(--accent);}
+
+  @media (max-width:600px){
+    header h1{font-size:22px;}
+    .task{gap:12px;padding:16px 16px;}
+    .task .tnum{width:32px;height:32px;font-size:16px;}
+    .sched .row{flex-direction:column;gap:4px;}
+    .sched .lbl2{width:auto;}
+    .vocab .vzh{font-size:15px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">Домашнее задание · среда</span>
+    <h1>15 выражений + прошлое ДЗ + отдых после экзамена</h1>
+    <p>Готовимся к тесту, не забываем тетрадку и хорошо высыпаемся перед HSK</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ══════════ 1. 15 ВЫРАЖЕНИЙ ══════════ -->
+  <section>
+    <h2><span class="num">1</span> 15 выражений из конспекта</h2>
+
+    <div class="prompt-box">
+      <span class="lbl">Задача</span>
+      <div>Выписать <b>15 выражений</b> отсюда: <a href="https://www.doubao.com/thread/xHzsling7qfS3a8yN" target="_blank" rel="noopener">doubao.com/thread/xHzsling7qfS3a8yN</a></div>
+    </div>
+
+    <div class="format-box">
+      <span class="lbl">Формат</span>
+      <div><b>Иероглиф</b>, над иероглифом — <b>пиньинь или стрелочки тонов</b>, справа — <b>перевод</b>. Так, как мы обычно пишем.</div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <div class="vocab">
+        <div class="vcard"><div class="vnum">1</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">2</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">3</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">4</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">5</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">6</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">7</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">8</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">9</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">10</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">11</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">12</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">13</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">14</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+        <div class="vcard"><div class="vnum">15</div><div class="vbody"><div class="vzh">＿ ＿＿＿＿</div><div class="vpinyin">＿ ＿＿ ＿</div><div class="vtrans">＿＿＿＿</div></div></div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="ico">💡</span>
+      <div>Нейросеть по-прежнему даёт <b>шестишаговый разбор</b> — если захочется к слову выписать коллокацию, это ок.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. ПРОШЛОЕ ДЗ ══════════ -->
+  <section>
+    <h2><span class="num">2</span> Сделать прошлое ДЗ</h2>
+
+    <div class="task">
+      <div class="tnum">2</div>
+      <div class="tbody">
+        <div>Сделать <b>прошлое ДЗ</b>: <b>мультики</b> (Смешарики по алгоритму) и <b>выписывание фраз с урока</b>.</div>
+        <div class="sub">К тесту уже подготовились — главное, <b>тетрадку с собой иметь</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. ОТДЫХ ══════════ -->
+  <section>
+    <h2><span class="num">3</span> Большая просьба: отдых после экзамена</h2>
+
+    <div class="gold">
+      <span class="tag">Просьба</span>
+      <p>Давайте <b>отдохнём, пожалуйста, после экзамена</b>.</p>
+      <p>Потому что у меня <b>в субботу экзамен HSK</b> (пересдаю 😢) — и надо <b>по ночам хорошо высыпаться</b>.</p>
+    </div>
+
+    <div class="tip">
+      <span class="ico">🌙</span>
+      <div>Сон перед HSK — это не «отдых вместо учёбы», а <b>часть подготовки</b>. Выспаться важнее, чем добить ещё одну страницу.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ ЧЕКЛИСТ ══════════ -->
+  <section>
+    <h2><span class="num">4</span> Чеклист: что сделать</h2>
+    <div class="sched">
+      <div class="row"><div class="lbl2">15 выражений</div><div class="val">Из конспекта Doubao — <b>иероглиф + пиньинь/стрелочки + перевод</b></div></div>
+      <div class="row"><div class="lbl2">Прошлое ДЗ</div><div class="val">Мультики по алгоритму + фразы с урока</div></div>
+      <div class="row"><div class="lbl2">Тетрадка</div><div class="val"><b>Взять с собой</b> на тест</div></div>
+      <div class="row"><div class="lbl2">Отдых</div><div class="val">После экзамена — <b>отдохнуть и высыпаться</b></div></div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
